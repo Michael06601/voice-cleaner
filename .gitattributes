@@ -1,0 +1,5 @@
+* text=auto
+*.bin binary
+*.wav binary
+*.png binary
+*.cmd eol=crlf

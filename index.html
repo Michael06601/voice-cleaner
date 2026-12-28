@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Voice Cleaner</title>
+    <meta name="description" content="Turn a noisy or muffled recording into a clear one. Everything happens on your device." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafdfc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1514" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-state="empty">
+    <header class="top">
+      <h1>
+        <svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true"><path d="M3 11v2M7.5 9v6M12 10v4M17 3v18M22 7v10M26.5 10v4" /></svg>
+        Voice Cleaner
+      </h1>
+      <p>Your recordings never leave this device.</p>
+    </header>
+
+    <noscript><p>Voice Cleaner needs JavaScript. Turn it on in your browser settings, then reload.</p></noscript>
+
+    <main id="app" hidden>
+      <section class="stage" id="stage" aria-label="Your recording">
+        <div id="empty">
+          <p class="headline">Noisy or muffled?<br />Make it clear.</p>
+          <p class="lead">Takes away traffic, generators, rain and echo, and brings a dull voice back to life.</p>
+        </div>
+
+        <div id="recording" hidden>
+          <p class="clock" id="clock" role="timer" aria-label="Recording time">0:00</p>
+          <button type="button" class="big" id="stop"><i class="square" aria-hidden="true"></i>Stop</button>
+        </div>
+
+        <div id="player" hidden>
+          <canvas class="waveform" id="waveform" role="slider" tabindex="0" aria-label="Position in the recording"></canvas>
+          <div class="transport">
+            <button type="button" class="play" id="play" aria-label="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z" /><path class="i-pause" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z" /></svg>
+            </button>
+            <div class="which">
+              <div class="switch" role="group" aria-label="Which version to hear">
+                <button type="button" id="view-before" aria-pressed="false">Before</button>
+                <button type="button" id="view-after" aria-pressed="true">After</button>
+              </div>
+              <p class="time" id="time">0:00 / 0:00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-area">
+          <p class="status" id="status" role="status"></p>
+          <progress id="progress" max="1" value="0" aria-label="Cleaning the recording" hidden></progress>
+        </div>
+        <button type="button" class="line" id="cancel" hidden>Cancel</button>
+        <button type="button" class="key" id="retry" hidden>Clean it</button>
+
+        <div class="row" id="keep" hidden>
+          <button type="button" class="key" id="download-mp3">Download MP3</button>
+          <button type="button" class="line" id="download-wav">Download WAV</button>
+        </div>
+
+        <div class="source" id="source">
+          <button type="button" class="big" id="choose">Choose a sound or video</button>
+          <button type="button" class="line" id="record"><i class="dot" aria-hidden="true"></i><span id="record-label">Record</span></button>
+          <input type="file" id="file-input" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.opus,.aac,.flac" aria-label="Sound or video file" hidden />
+        </div>
+      </section>
+
+      <section class="options" id="options" aria-labelledby="options-title" hidden>
+        <h2 id="options-title">What’s wrong with it?</h2>
+        <div class="methods" role="radiogroup" aria-labelledby="options-title">
+          <label class="method">
+            <input type="radio" name="method" value="noise" />
+            <span><strong>Background noise</strong><em id="suggest-noise">Best match</em></span>
+            <small>Traffic, generators, rain, fans. Keeps the voice as it is.</small>
+          </label>
+          <label class="method">
+            <input type="radio" name="method" value="rebuild" />
+            <span><strong>Muffled or echoing</strong><em id="suggest-rebuild">Best match</em></span>
+            <small>Also takes away noise, then rebuilds the missing sharpness. The voice can change a little.</small>
+          </label>
+        </div>
+
+        <div class="tuning" id="tuning" hidden>
+          <label class="slide" for="strength"><span>Cleaning strength</span><output id="strength-value" for="strength">100%</output></label>
+          <input type="range" id="strength" min="0" max="100" step="5" value="100" />
+          <label class="check"><input type="checkbox" id="loudness" checked /> Bring the voice to a normal loudness</label>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
