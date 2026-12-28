@@ -2,6 +2,8 @@
 
 Turns a noisy or muffled voice recording into a clear one. It runs in the browser on a phone or a computer. Everything happens on your device: no recording is ever uploaded.
 
+**[Try it now](https://voicecleaner.melvindynamic.workers.dev/)**, with nothing to install.
+
 ![The app on a laptop](docs/laptop.png)
 
 <img src="docs/phone.png" alt="The app on a phone" width="260">
